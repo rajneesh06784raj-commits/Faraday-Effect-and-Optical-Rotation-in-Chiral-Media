@@ -1,0 +1,131 @@
+
+{
+  "title": "Pre-Test: Faraday Effect and Optical Rotation",
+  "project": "Faraday Effect and Optical Rotation in Chiral Media",
+  "description": "Evaluate your existing knowledge of polarization, magnetic fields, optical activity and chiral materials before starting the experiment.",
+  "totalQuestions": 10,
+  "duration": 15,
+  "passingScore": 5,
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is polarization of light?",
+      "options": [
+        "Bending of light",
+        "Restriction of electric field vibrations to a particular direction",
+        "Reflection of light",
+        "Change in frequency of light"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Polarization is the restriction of the electric field vibrations of light to a particular direction."
+    },
+    {
+      "id": 2,
+      "question": "Which type of wave can exhibit polarization?",
+      "options": [
+        "Longitudinal waves only",
+        "Transverse waves",
+        "Sound waves in air",
+        "All mechanical waves"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Polarization is a characteristic property of transverse waves."
+    },
+    {
+      "id": 3,
+      "question": "What is the function of a polarizer?",
+      "options": [
+        "To increase temperature",
+        "To produce plane-polarized light",
+        "To generate a magnetic field",
+        "To measure electrical resistance"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A polarizer transmits the electric field component along its transmission axis."
+    },
+    {
+      "id": 4,
+      "question": "Who discovered the Faraday Effect?",
+      "options": [
+        "Isaac Newton",
+        "Michael Faraday",
+        "Albert Einstein",
+        "James Clerk Maxwell"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Michael Faraday discovered the magneto-optical effect in 1845."
+    },
+    {
+      "id": 5,
+      "question": "What causes the Faraday Effect?",
+      "options": [
+        "External magnetic field",
+        "Sound waves",
+        "Gravitational force",
+        "Air pressure"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The Faraday Effect is caused by the interaction of light with a material under an applied magnetic field."
+    },
+    {
+      "id": 6,
+      "question": "What are chiral materials?",
+      "options": [
+        "Materials that absorb all light",
+        "Materials whose structures cannot be superimposed on their mirror images",
+        "Materials that always produce magnetic fields",
+        "Materials that reflect all light"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Chiral structures are not superimposable on their mirror images."
+    },
+    {
+      "id": 7,
+      "question": "What is optical activity?",
+      "options": [
+        "Absorption of sound",
+        "Rotation of the plane of polarized light",
+        "Reflection of magnetic waves",
+        "Production of heat"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Optical activity is the ability of an optically active medium to rotate the plane of polarized light."
+    },
+    {
+      "id": 8,
+      "question": "Which instrument is used to measure optical rotation?",
+      "options": [
+        "Ammeter",
+        "Voltmeter",
+        "Polarimeter",
+        "Thermometer"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A polarimeter is used to measure the angle of optical rotation."
+    },
+    {
+      "id": 9,
+      "question": "Does natural optical rotation require an external magnetic field?",
+      "options": [
+        "Yes, always",
+        "No",
+        "Only at high temperature",
+        "Only in metals"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Natural optical rotation is caused by molecular chirality and does not require an external magnetic field."
+    },
+    {
+      "id": 10,
+      "question": "What does the term polarization direction describe?",
+      "options": [
+        "Direction of electric field oscillation",
+        "Direction of gravitational force",
+        "Direction of sound propagation",
+        "Direction of heat flow"
+      ],
+      "correctAnswer": 0,
+      "explanation": "For linearly polarized light, the electric field oscillates along a fixed transverse direction."
+    }
+  ]
+}

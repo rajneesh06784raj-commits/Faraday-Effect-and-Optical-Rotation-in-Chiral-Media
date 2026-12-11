@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Virtual Lab — Faraday Effect & Optical Rotation in Chiral Media</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <div id="sim-app">
+    <!-- Top Status Strip -->
+    <header class="sim-topbar">
+      <div class="sim-title-group">
+        <span class="sim-badge">3D OPTICS BENCH</span>
+        <h1>Faraday Effect &amp; Optical Rotation in Chiral Media</h1>
+      </div>
+      <div class="sim-camera-bar">
+        <span class="cam-label">Camera:</span>
+        <button class="cam-btn active" data-cam="iso" title="Isometric Optical Bench">3D Bench</button>
+        <button class="cam-btn" data-cam="top" title="Top-Down View">Top</button>
+        <button class="cam-btn" data-cam="end" title="Look Along Beam Axis">End-On (Polarimeter)</button>
+        <button class="cam-btn" data-cam="sample" title="Zoom to Solenoid & Sample Cell">Sample Zoom</button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <div class="sim-workspace">
+      <!-- Left: 3D Three.js Viewport + Live Readout Overlay -->
+      <section class="viewport-pane">
+        <div id="webgl-container"></div>
+
+        <!-- HUD: Digital Power Meter & Polarization Readout -->
+        <div class="hud-readout">
+          <div class="hud-card">
+            <span class="hud-k">Chiral Rotation (&theta;<sub>c</sub>)</span>
+            <span class="hud-v" id="hud-theta-c">+0.00&deg;</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-k">Faraday Rotation (&theta;<sub>F</sub>)</span>
+            <span class="hud-v" id="hud-theta-f">+0.00&deg;</span>
+          </div>
+          <div class="hud-card highlight">
+            <span class="hud-k">Net Rotation (&theta;<sub>net</sub>)</span>
+            <span class="hud-v" id="hud-theta-net">+0.00&deg;</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-k">Analyzer (&phi;)</span>
+            <span class="hud-v" id="hud-phi">0.0&deg;</span>
+          </div>
+          <div class="hud-card meter">
+            <span class="hud-k">Detector Power (I / I<sub>0</sub>)</span>
+            <span class="hud-v" id="hud-power">10.00 mW (100.0%)</span>
+            <div class="meter-bar"><div class="meter-fill" id="hud-meter-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- HUD: 3D Legend -->
+        <div class="hud-legend">
+          <span><i class="dot laser"></i> Forward E-Field</span>
+          <span id="legend-return" class="hidden"><i class="dot return"></i> Reflected Return E-Field</span>
+          <span id="legend-lcp" class="hidden"><i class="dot lcp"></i> LCP</span>
+          <span id="legend-rcp" class="hidden"><i class="dot rcp"></i> RCP</span>
+          <span class="drag-hint">Drag: Orbit &bull; Scroll: Zoom &bull; Right-Drag: Pan</span>
+        </div>
+
+        <!-- End-On Polariscope Crosshair Inset -->
+        <div class="polariscope-inset" title="Live Polarization Vector (End-On View)">
+          <div class="inset-title">Polarization State</div>
+          <canvas id="polar-inset-canvas" width="128" height="128"></canvas>
+          <div class="inset-caption" id="inset-caption">P1: 0&deg; &rarr; Net: 0&deg;</div>
+        </div>
+      </section>
+
+      <!-- Right: Controls, Graphs & Observation Table -->
+      <aside class="control-pane">
+        <!-- Mode Selector -->
+        <div class="panel-section">
+          <div class="section-head">1. Experiment Mode</div>
+          <div class="mode-tabs" id="mode-tabs">
+            <button class="mode-btn active" data-mode="chiral">Chiral Media</button>
+            <button class="mode-btn" data-mode="faraday">Faraday Effect</button>
+            <button class="mode-btn" data-mode="combined">Combined</button>
+          </div>
+          <div class="toggle-row">
+            <label class="switch-label">
+              <input type="checkbox" id="chk-double-pass" />
+              <span>Double-Pass Retro-Reflection (Reciprocity Test)</span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <label class="switch-label">
+              <input type="checkbox" id="chk-lcp-rcp" />
+              <span>Show LCP / RCP Circular Components</span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <label class="switch-label">
+              <input type="checkbox" id="chk-animate-wave" checked />
+              <span>Animate Wave Propagation</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Optical & Medium Parameters -->
+        <div class="panel-section">
+          <div class="section-head">2. Medium &amp; Field Parameters</div>
+
+          <!-- Wavelength -->
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Laser Wavelength (&lambda;)</span>
+              <strong id="val-lambda">589 nm</strong>
+            </div>
+            <input type="range" id="slider-lambda" min="420" max="680" step="1" value="589" />
+            <div class="preset-chips">
+              <button class="chip" data-lambda="450">450 nm (Blue)</button>
+              <button class="chip" data-lambda="532">532 nm (Green)</button>
+              <button class="chip active" data-lambda="589">589 nm (Na-D)</button>
+              <button class="chip" data-lambda="650">650 nm (Red)</button>
+            </div>
+          </div>
+
+          <!-- Chiral Parameters -->
+          <div id="chiral-controls">
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="sel-chiral"><span>Chiral Solution</span></label>
+              <select id="sel-chiral">
+                <option value="sucrose">Sucrose (aq) — [&alpha;]&sup2;&deg; = +66.5&deg;</option>
+                <option value="glucose">D-Glucose / Dextrose (aq) — [&alpha;]&sup2;&deg; = +52.7&deg;</option>
+                <option value="fructose">L-Fructose (aq) — [&alpha;]&sup2;&deg; = -92.0&deg;</option>
+                <option value="tartaric">(+)-Tartaric Acid (aq) — [&alpha;]&sup2;&deg; = +12.0&deg;</option>
+                <option value="turpentine">Turpentine (pure) — [&alpha;]&sup2;&deg; = -37.0&deg;</option>
+                <option value="unknown">Unknown Sucrose Sample (Challenge)</option>
+              </select>
+            </div>
+
+            <div class="ctrl-group" id="conc-group">
+              <div class="ctrl-label">
+                <span>Concentration (c)</span>
+                <strong id="val-conc">0.25 g/mL</strong>
+              </div>
+              <input type="range" id="slider-conc" min="0" max="0.50" step="0.01" value="0.25" />
+            </div>
+
+            <!-- Unknown Challenge Box -->
+            <div class="challenge-box hidden" id="unknown-challenge">
+              <div class="challenge-title">Unknown Concentration Challenge</div>
+              <p>Measure &theta;<sub>c</sub> via the Analyzer, compute <em>c = &theta; / ([&alpha;]<sub>&lambda;</sub> &middot; l)</em>, and verify:</p>
+              <div class="challenge-row">
+                <input type="number" id="inp-unknown-c" step="0.01" min="0" max="1" placeholder="g/mL" />
+                <button id="btn-check-unknown" class="btn-small">Check</button>
+                <button id="btn-new-unknown" class="btn-small secondary">New</button>
+              </div>
+              <div id="unknown-feedback" class="challenge-msg"></div>
+            </div>
+          </div>
+
+          <!-- Faraday Parameters -->
+          <div id="faraday-controls" class="hidden">
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="sel-faraday"><span>Magneto-Optical Core</span></label>
+              <select id="sel-faraday">
+                <option value="sf57">SF-57 Flint Glass (V = +21.5 rad/T&middot;m)</option>
+                <option value="tgg">TGG Crystal (V = -134.0 rad/T&middot;m)</option>
+                <option value="bk7">BK7 Crown Glass (V = +4.2 rad/T&middot;m)</option>
+                <option value="water">Distilled Water (V = +3.8 rad/T&middot;m)</option>
+              </select>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">
+                <span>Magnetic Field (B)</span>
+                <strong id="val-bfield">+0.50 T</strong>
+              </div>
+              <input type="range" id="slider-bfield" min="-1.50" max="1.50" step="0.02" value="0.50" />
+              <div class="preset-chips">
+                <button class="chip" id="btn-reverse-b">Reverse B Polarity</button>
+                <button class="chip" id="btn-zero-b">Zero B (0 T)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Path Length -->
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Sample Path Length (L)</span>
+              <strong id="val-length">15.0 cm (1.50 dm)</strong>
+            </div>
+            <input type="range" id="slider-length" min="5" max="25" step="1" value="15" />
+          </div>
+        </div>
+
+        <!-- Analyzer & Measurement -->
+        <div class="panel-section">
+          <div class="section-head">3. Analyzer &amp; Measurement</div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Analyzer Angle (&phi;)</span>
+              <strong id="val-analyzer">0.0&deg;</strong>
+            </div>
+            <input type="range" id="slider-analyzer" min="-180" max="180" step="0.5" value="0" />
+            <div class="analyzer-actions">
+              <button class="btn-small secondary" id="btn-phi-minus">-1&deg;</button>
+              <button class="btn-small secondary" id="btn-phi-plus">+1&deg;</button>
+              <button class="btn-small secondary" id="btn-snap-peak" title="Align Analyzer to Peak Intensity">Find Peak</button>
+              <button class="btn-small secondary" id="btn-snap-null" title="Align Analyzer to Crossed Extinction">Find Null</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="btn-record" class="btn-primary">Record Reading</button>
+            <button id="btn-reset" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <!-- Live Plots -->
+        <div class="panel-section">
+          <div class="section-head plot-head">
+            <span>4. Live Analysis Plot</span>
+            <div class="plot-tabs">
+              <button class="plot-tab active" data-plot="malus">Malus's Law</button>
+              <button class="plot-tab" data-plot="calibration">&theta; Calibration</button>
+            </div>
+          </div>
+          <canvas id="plot-canvas" width="340" height="175"></canvas>
+          <div class="plot-summary" id="plot-summary">
+            I(&phi;) = I<sub>0</sub> cos&sup2;(&phi; &minus; &theta;<sub>net</sub>)
+          </div>
+        </div>
+
+        <!-- Observation Table -->
+        <div class="panel-section">
+          <div class="section-head plot-head">
+            <span>5. Observation Table (<span id="obs-count">0</span>)</span>
+            <div class="plot-tabs">
+              <button class="btn-tiny" id="btn-export-csv">CSV</button>
+              <button class="btn-tiny danger" id="btn-clear-obs">Clear</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="obs-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Mode</th>
+                  <th>&lambda;</th>
+                  <th>c / B</th>
+                  <th>L</th>
+                  <th>&theta;<sub>net</sub></th>
+                  <th>I/I<sub>0</sub></th>
+                </tr>
+              </thead>
+              <tbody id="obs-tbody">
+                <tr class="empty-row"><td colspan="7">No readings logged yet. Click "Record Reading".</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Local non-module Three.js r128 + OrbitControls (works offline and over file://) -->
+  <script src="./js/three.min.js"></script>
+  <script src="./js/OrbitControls.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

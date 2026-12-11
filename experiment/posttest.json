@@ -1,0 +1,131 @@
+
+{
+  "title": "Post-Test: Faraday Effect and Optical Rotation",
+  "project": "Faraday Effect and Optical Rotation in Chiral Media",
+  "description": "Test your understanding of Faraday rotation, optical activity, mathematical equations, experimental observations and applications after completing the project.",
+  "totalQuestions": 10,
+  "duration": 15,
+  "passingScore": 6,
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which mathematical expression represents the Faraday Effect?",
+      "options": [
+        "θF = VBL",
+        "F = ma",
+        "V = IR",
+        "P = VI"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Faraday rotation is proportional to the Verdet constant, magnetic flux density and optical path length."
+    },
+    {
+      "id": 2,
+      "question": "What is the physical significance of the Verdet constant?",
+      "options": [
+        "It represents electrical conductivity",
+        "It represents the strength of magnetically induced optical rotation",
+        "It measures temperature",
+        "It represents the speed of light"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Verdet constant indicates how strongly a material produces Faraday rotation under a magnetic field."
+    },
+    {
+      "id": 3,
+      "question": "What happens to the signed Faraday rotation when the magnetic field direction is reversed?",
+      "options": [
+        "It remains unchanged",
+        "Its sign reverses",
+        "It always becomes zero",
+        "It becomes natural optical rotation"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Faraday rotation reverses its sign when the direction of the applied magnetic field is reversed."
+    },
+    {
+      "id": 4,
+      "question": "Which property of a material is responsible for natural optical activity?",
+      "options": [
+        "Electrical resistance",
+        "Molecular chirality",
+        "Density only",
+        "Magnetic permeability only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Natural optical activity is associated with the chiral structure of the material."
+    },
+    {
+      "id": 5,
+      "question": "Which formula is used to calculate specific rotation?",
+      "options": [
+        "[α] = α / lc",
+        "V = IR",
+        "θ = VBL",
+        "I = I0 cos²θ"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Specific rotation is obtained by dividing observed rotation by the product of sample length and concentration under the stated convention."
+    },
+    {
+      "id": 6,
+      "question": "What happens to natural optical rotation when the concentration of a solution increases, keeping other conditions constant?",
+      "options": [
+        "It generally increases proportionally",
+        "It always becomes zero",
+        "It becomes independent of concentration",
+        "It changes into Faraday rotation"
+      ],
+      "correctAnswer": 0,
+      "explanation": "For a given optically active solution under fixed conditions, observed rotation is proportional to concentration."
+    },
+    {
+      "id": 7,
+      "question": "Which law describes the intensity of light transmitted through an analyzer?",
+      "options": [
+        "Newton's Law",
+        "Ohm's Law",
+        "Malus's Law",
+        "Hooke's Law"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Malus's Law states that transmitted intensity is proportional to the square of the cosine of the angle between the polarization axes."
+    },
+    {
+      "id": 8,
+      "question": "Which phenomenon is non-reciprocal?",
+      "options": [
+        "Natural optical rotation",
+        "Faraday Effect",
+        "Ordinary reflection",
+        "Ordinary refraction"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The Faraday Effect is non-reciprocal because the rotation does not simply cancel when the light propagation direction is reversed."
+    },
+    {
+      "id": 9,
+      "question": "Which instrument is commonly used to determine the optical rotation of a chiral solution?",
+      "options": [
+        "Barometer",
+        "Polarimeter",
+        "Ammeter",
+        "Speedometer"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A polarimeter measures the rotation of plane-polarized light caused by an optically active sample."
+    },
+    {
+      "id": 10,
+      "question": "Which of the following is an application of the Faraday Effect?",
+      "options": [
+        "Optical isolators",
+        "Simple thermometers",
+        "Mechanical clocks",
+        "Water filtration"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Faraday rotation is used in optical isolators to control the direction of light propagation and reduce unwanted optical feedback."
+    }
+  ]
+}

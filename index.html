@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Labs — Faraday Effect and Optical Rotation in Chiral Media</title>
+  <link rel="stylesheet" href="./portal/portal.css" />
+</head>
+<body>
+  <!-- Top Navbar matching Virtual Labs (MoE Govt of India Initiative) -->
+  <header class="vl-header">
+    <button id="sidebar-toggle" class="vl-hamburger" aria-label="Toggle navigation menu" title="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a href="#aim" class="vl-brand" data-section="aim">
+      <img
+        src="./portal/virtual-labs-logo.jpg"
+        alt="Virtual Labs — An MoE Govt of India Initiative"
+        class="vl-logo-img"
+      />
+    </a>
+  </header>
+  <div class="vl-orange-bar"></div>
+
+  <!-- Breadcrumb -->
+  <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+    <a href="#aim" data-section="aim">Physical Sciences</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#aim" data-section="aim">Basics of Physics</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#aim" data-section="aim">Experiments</a>
+  </nav>
+
+  <!-- Main Layout -->
+  <div class="vl-layout" id="vl-layout">
+    <!-- Left Sidebar Navigation -->
+    <aside class="vl-sidebar" id="vl-sidebar">
+      <ul class="vl-nav-list">
+        <li><a href="#aim" class="vl-nav-link active" data-section="aim">Aim</a></li>
+        <li><a href="#theory" class="vl-nav-link" data-section="theory">Theory</a></li>
+        <li><a href="#pretest" class="vl-nav-link" data-section="pretest">Pretest</a></li>
+        <li><a href="#procedure" class="vl-nav-link" data-section="procedure">Procedure</a></li>
+        <li><a href="#simulation" class="vl-nav-link" data-section="simulation">Simulation</a></li>
+        <li><a href="#posttest" class="vl-nav-link" data-section="posttest">Posttest</a></li>
+        <li><a href="#references" class="vl-nav-link" data-section="references">References</a></li>
+        <li><a href="#feedback" class="vl-nav-link" data-section="feedback">Feedback</a></li>
+      </ul>
+    </aside>
+
+    <!-- Right Content Area -->
+    <main class="vl-main">
+      <div class="vl-title-bar">
+        <h1 class="vl-exp-title">Faraday Effect and Optical Rotation in Chiral Media</h1>
+      </div>
+
+      <!-- Dynamic Section Views -->
+      <div class="vl-content" id="vl-content">
+        <!-- AIM -->
+        <section id="sec-aim" class="vl-section active">
+          <p class="lead-text">
+            To study and measure the rotation of the plane of polarization of linearly polarized light due to
+            <strong>Natural Optical Activity in Chiral Media</strong> and the <strong>Magneto-Optical Faraday Effect</strong>,
+            using an interactive 3D Virtual Polarimetry &amp; Faraday Optical Bench.
+          </p>
+          <div class="info-cards">
+            <div class="info-card">
+              <h3>1. Natural Optical Activity</h3>
+              <p>Measure optical rotation &theta;<sub>chiral</sub> in aqueous chiral solutions (Sucrose, D-Glucose, L-Fructose, Tartaric Acid) and determine specific rotation [&alpha;]<sub>&lambda;</sub><sup>T</sup> using Biot's Law.</p>
+            </div>
+            <div class="info-card">
+              <h3>2. Magneto-Optical Faraday Effect</h3>
+              <p>Apply an axial magnetic field <b>B</b> via a 3D solenoid across isotropic optical media (SF-57 Flint Glass, TGG, BK7, Water) to determine the Verdet constant <i>V</i>.</p>
+            </div>
+            <div class="info-card">
+              <h3>3. Reciprocity vs. Non-Reciprocity</h3>
+              <p>Use the Double-Pass Retro-Reflection mode to verify that chiral rotation cancels (&Delta;&theta; = 0&deg;) while Faraday rotation doubles (&theta;<sub>rt</sub> = 2VBL).</p>
+            </div>
+            <div class="info-card">
+              <h3>4. Malus's Law Verification</h3>
+              <p>Rotate the 3D Analyzer (&phi;) and observe live photodetector intensity I(&phi;) = I<sub>0</sub> cos&sup2;(&phi; &minus; &theta;<sub>net</sub>) to locate optical peaks and nulls.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- THEORY -->
+        <section id="sec-theory" class="vl-section">
+          <h2>1. Circular Decomposition of Linearly Polarized Light</h2>
+          <p>
+            A linearly polarized wave propagating along the optical axis can be expressed as an equal-amplitude superposition
+            of <b>Left-Circularly Polarized (LCP)</b> and <b>Right-Circularly Polarized (RCP)</b> modes. In a circularly birefringent
+            medium where <i>n</i><sub>L</sub> &ne; <i>n</i><sub>R</sub>, the two components travel at different phase velocities and acquire
+            a relative phase shift &Delta;&Phi; = 2&pi;(<i>n</i><sub>L</sub> &minus; <i>n</i><sub>R</sub>)<i>L</i> / &lambda;<sub>0</sub>, rotating
+            the plane of polarization by:
+          </p>
+          <div class="eq-box">&theta; = &Delta;&Phi; / 2 = &pi; (n<sub>L</sub> &minus; n<sub>R</sub>) L / &lambda;<sub>0</sub></div>
+
+          <h2>2. Natural Optical Activity in Chiral Media (Biot's Law)</h2>
+          <p>
+            Chiral molecules lack mirror and inversion symmetry and exist as non-superimposable enantiomers:
+            <b>Dextrorotatory (+ / d)</b> rotates light clockwise (facing the source), while <b>Levorotatory (&minus; / l)</b>
+            rotates light counter-clockwise. By Biot's Law:
+          </p>
+          <div class="eq-box">&theta;<sub>chiral</sub> = [&alpha;]<sub>&lambda;</sub><sup>T</sup> &middot; c &middot; l</div>
+          <p>
+            where [&alpha;]<sub>&lambda;</sub><sup>T</sup> is specific rotation in deg&middot;dm<sup>&minus;1</sup>&middot;(g/mL)<sup>&minus;1</sup>,
+            <i>c</i> is concentration (g/mL), and <i>l</i> is path length in decimeters (1 dm = 10 cm). Shorter wavelengths exhibit stronger
+            rotation according to Drude's dispersion law: [&alpha;]<sub>&lambda;</sub> &prop; 1 / (&lambda;&sup2; &minus; &lambda;<sub>0</sub>&sup2;).
+          </p>
+
+          <table class="vl-table">
+            <thead>
+              <tr>
+                <th>Chiral Solution</th>
+                <th>Specific Rotation [&alpha;]<sub>589</sub><sup>20</sup></th>
+                <th>Optical Handedness</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Sucrose (aq)</td><td>+66.5&deg;</td><td>Dextrorotatory (<i>d</i>)</td></tr>
+              <tr><td>D-Glucose / Dextrose (aq)</td><td>+52.7&deg;</td><td>Dextrorotatory (<i>d</i>)</td></tr>
+              <tr><td>L-Fructose (aq)</td><td>&minus;92.0&deg;</td><td>Levorotatory (<i>l</i>)</td></tr>
+              <tr><td>(+)-Tartaric Acid (aq)</td><td>+12.0&deg;</td><td>Dextrorotatory (<i>d</i>)</td></tr>
+              <tr><td>Turpentine (pure)</td><td>&minus;37.0&deg;</td><td>Levorotatory (<i>l</i>)</td></tr>
+            </tbody>
+          </table>
+
+          <h2>3. Magneto-Optical Faraday Effect</h2>
+          <p>
+            When a longitudinal magnetic field <b>B</b> is applied parallel to light propagation in a transparent medium,
+            time-reversal symmetry is broken, creating magnetic circular birefringence proportional to <i>B</i>:
+          </p>
+          <div class="eq-box">&theta;<sub>Faraday</sub> = V &middot; B &middot; L</div>
+          <p>
+            where <i>V</i> is the <b>Verdet constant</b> (rad&middot;T<sup>&minus;1</sup>&middot;m<sup>&minus;1</sup>), <i>B</i> is axial magnetic
+            flux density (T), and <i>L</i> is optical path length (m).
+          </p>
+
+          <table class="vl-table">
+            <thead>
+              <tr>
+                <th>Magneto-Optical Material</th>
+                <th>Verdet Constant V (589 nm)</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Distilled Water (H<sub>2</sub>O)</td><td>+3.8 rad/(T&middot;m)</td><td>Diamagnetic</td></tr>
+              <tr><td>BK7 Crown Glass</td><td>+4.2 rad/(T&middot;m)</td><td>Diamagnetic</td></tr>
+              <tr><td>SF-57 Dense Flint Glass</td><td>+21.5 rad/(T&middot;m)</td><td>Diamagnetic (High-V)</td></tr>
+              <tr><td>Terbium Gallium Garnet (TGG)</td><td>&minus;134.0 rad/(T&middot;m)</td><td>Paramagnetic</td></tr>
+            </tbody>
+          </table>
+
+          <h2>4. Reciprocity vs. Non-Reciprocity &amp; Malus's Law</h2>
+          <p>
+            In a double-pass reflection through the same apparatus, natural chiral rotation is <b>reciprocal</b> and cancels to zero
+            (&theta;<sub>chiral, rt</sub> = 0&deg;), whereas the Faraday effect is <b>non-reciprocal</b> and doubles
+            (&theta;<sub>Faraday, rt</sub> = 2<i>VBL</i>). At the Analyzer set to angle &phi;, detected intensity follows Malus's Law:
+          </p>
+          <div class="eq-box">I(&phi;) = I<sub>0</sub> cos&sup2;(&phi; &minus; &theta;<sub>net</sub>)</div>
+        </section>
+
+        <!-- PRETEST -->
+        <section id="sec-pretest" class="vl-section">
+          <div class="quiz-header">
+            <h2>Pre-Experiment Self Assessment</h2>
+            <p>Test your prerequisite concepts in polarization and circular birefringence before starting the 3D simulation.</p>
+          </div>
+          <div id="pretest-container" class="quiz-box"></div>
+        </section>
+
+        <!-- PROCEDURE -->
+        <section id="sec-procedure" class="vl-section">
+          <h2>Experimental Procedure</h2>
+          <ol class="proc-list">
+            <li>
+              <strong>Baseline Calibration:</strong> Open the <b>Simulation</b> tab. Select <i>Chiral Media</i>, set concentration
+              <i>c</i> = 0 g/mL, and rotate Analyzer (&phi;) to verify maximum intensity (100%) at &phi; = 0&deg; and null extinction (0%) at &phi; = &plusmn;90&deg;.
+            </li>
+            <li>
+              <strong>Optical Rotation in Chiral Media:</strong> Choose a chiral sample (e.g., Sucrose or L-Fructose), fix path length
+              <i>L</i> (e.g., 15 cm = 1.5 dm) and wavelength &lambda; (589 nm). Increase concentration <i>c</i> from 0.05 to 0.45 g/mL.
+            </li>
+            <li>
+              <strong>Analyzer Nulling &amp; Logging:</strong> For each concentration, adjust Analyzer angle &phi; until detector power peaks (or reaches null),
+              then click <b>Record Reading</b>. Switch the graph tab to <i>&theta; Calibration</i> to verify Biot's Law linearity.
+            </li>
+            <li>
+              <strong>Rotatory Dispersion Check:</strong> Test different wavelengths (450 nm, 532 nm, 650 nm) at fixed concentration to observe
+              larger rotation magnitudes at shorter wavelengths.
+            </li>
+            <li>
+              <strong>Faraday Effect &amp; Verdet Constant:</strong> Switch to <b>Faraday Effect</b> mode, select a medium (e.g., SF-57 Flint Glass),
+              sweep magnetic field <i>B</i> from &minus;1.5 T to +1.5 T, and click <b>Reverse B Polarity</b> to verify sign inversion.
+            </li>
+            <li>
+              <strong>Combined &amp; Double-Pass Test:</strong> Switch to <b>Combined</b> mode and enable <b>Double-Pass Retro-Reflection</b>.
+              Observe the reflected 3D wave: chiral twist cancels while Faraday twist doubles to 2<i>VBL</i>.
+            </li>
+          </ol>
+        </section>
+
+        <!-- SIMULATION -->
+        <section id="sec-simulation" class="vl-section sim-section">
+          <div class="sim-frame-bar">
+            <span>Interactive 3D WebGL Polarimetry &amp; Magneto-Optics Lab</span>
+            <a href="./experiment/simulation/index.html" target="_blank" rel="noopener" class="vl-btn-outline">Open Fullscreen ↗</a>
+          </div>
+          <iframe
+            id="sim-iframe"
+            src="./experiment/simulation/index.html"
+            title="3D Virtual Lab Simulation"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </section>
+
+        <!-- POSTTEST -->
+        <section id="sec-posttest" class="vl-section">
+          <div class="quiz-header">
+            <h2>Post-Experiment Evaluation</h2>
+            <p>Verify your understanding of Biot's Law, Verdet constant calculation, rotatory dispersion, and Faraday non-reciprocity.</p>
+          </div>
+          <div id="posttest-container" class="quiz-box"></div>
+        </section>
+
+        <!-- REFERENCES -->
+        <section id="sec-references" class="vl-section">
+          <h2>References</h2>
+          <ol class="ref-list">
+            <li>Hecht, E. (2017). <i>Optics</i> (5th Edition), Chapter 8: Polarization &amp; Magneto-Optics. Pearson Education.</li>
+            <li>Jenkins, F. A., &amp; White, H. E. (2001). <i>Fundamentals of Optics</i> (4th Edition). McGraw-Hill Education.</li>
+            <li>Born, M., &amp; Wolf, E. (1999). <i>Principles of Optics</i> (7th Edition). Cambridge University Press.</li>
+            <li>Barron, L. D. (2004). <i>Molecular Light Scattering and Optical Activity</i> (2nd Edition). Cambridge University Press.</li>
+            <li>Saleh, B. E. A., &amp; Teich, M. C. (2019). <i>Fundamentals of Photonics</i> (3rd Edition). Wiley.</li>
+            <li>Faraday, M. (1846). <i>On the Magnetization of Light and the Illumination of Magnetic Lines of Force</i>. Phil. Trans. R. Soc. Lond., 136, 1–20.</li>
+            <li>Virtual Labs Initiative, Ministry of Education, Government of India — <a href="https://www.vlab.co.in/" target="_blank" rel="noopener">https://www.vlab.co.in/</a></li>
+          </ol>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="sec-feedback" class="vl-section">
+          <h2>Experiment Feedback</h2>
+          <p class="lead-text">Share your experience with the 3D Virtual Lab simulation and documentation.</p>
+          <form id="feedback-form" class="fb-form">
+            <div class="fb-field">
+              <label for="fb-name">Student / Faculty Name</label>
+              <input type="text" id="fb-name" required placeholder="Enter your name" />
+            </div>
+            <div class="fb-field">
+              <label for="fb-rating">How clear was the 3D polarization &amp; Faraday visualization?</label>
+              <select id="fb-rating">
+                <option value="5">5 — Excellent</option>
+                <option value="4">4 — Very Good</option>
+                <option value="3">3 — Good</option>
+                <option value="2">2 — Fair</option>
+                <option value="1">1 — Needs Improvement</option>
+              </select>
+            </div>
+            <div class="fb-field">
+              <label for="fb-comments">Suggestions / Remarks</label>
+              <textarea id="fb-comments" rows="4" placeholder="Write your feedback here..."></textarea>
+            </div>
+            <button type="submit" class="vl-btn-primary">Submit Feedback</button>
+            <div id="fb-status" class="fb-status"></div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./portal/portal.js"></script>
+</body>
+</html>
